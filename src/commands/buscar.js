@@ -26,7 +26,7 @@ export default {
       ...(webAppUrl && {
         reply_markup: {
           inline_keyboard: [[
-            { text: "▶️ Ver en Telegram", web_app: { url: `${webAppUrl}?v=${firstVideo.id}` } }
+            { text: "▶️ Ver en Telegram", web_app: { url: `${webAppUrl}/player.html?v=${firstVideo.id}` } }
           ]],
         },
       }),
