@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panel inicial para el gateway entre YouTube y Telegram."
+    />
+    <title>YouTube × Telegram</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="YouTube y Telegram, inicio">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          <span>streamline<span class="brand-dot">.</span></span>
+        </a>
+        <span class="environment"><span class="pulse"></span> Entorno local</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> TU CENTRO DE CONTROL</p>
+        <h1 id="page-title">YouTube encuentra.<br /><span>Telegram conecta.</span></h1>
+        <p class="intro">
+          Este espacio ya está listo para construir el panel de tu bot. El
+          frontend corre con Vite y el bot sigue funcionando como un proceso
+          independiente.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#services">Explorar el proyecto <span aria-hidden="true">↓</span></a>
+          <span class="ready"><span class="ready-dot"></span> Frontend inicializado</span>
+        </div>
+      </section>
+
+      <section class="services" id="services" aria-label="Componentes del proyecto">
+        <article class="service-card">
+          <div class="card-icon youtube-icon" aria-hidden="true">▶</div>
+          <div>
+            <p class="card-label">FUENTE DE CONTENIDO</p>
+            <h2>YouTube Data API</h2>
+            <p>El bot busca videos y prepara los resultados para compartirlos.</p>
+          </div>
+          <span class="card-index">01</span>
+        </article>
+        <article class="service-card">
+          <div class="card-icon telegram-icon" aria-hidden="true">➤</div>
+          <div>
+            <p class="card-label">CANAL DE ENTREGA</p>
+            <h2>Telegram Bot</h2>
+            <p>Los comandos del bot viven en Node.js, separados de esta interfaz.</p>
+          </div>
+          <span class="card-index">02</span>
+        </article>
+      </section>
+
+      <footer>
+        <span>Vite + Vanilla JavaScript</span>
+        <span>Construido para crecer <span class="footer-star">✳</span></span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

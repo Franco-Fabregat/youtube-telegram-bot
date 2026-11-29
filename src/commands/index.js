@@ -1,0 +1,23 @@
+// ─────────────────────────────────────────────────────────────
+// LISTA DE COMANDOS DEL BOT
+// Para agregar uno: creá el archivo (copiando _plantilla.js),
+// importalo acá y sumalo al array.
+// ─────────────────────────────────────────────────────────────
+
+import start from './start.js';
+import buscar from './buscar.js';
+import buscarCanal from './buscar_canal.js';
+import ayuda from './ayuda.js';
+import reset from './reset.js';
+import verCanal from './ver_canal.js';
+
+export const commands = [
+  start,
+  buscar,
+  buscarCanal,
+  ayuda,
+  reset,
+  verCanal,
+];
+
+export const defaultCommand = null;
