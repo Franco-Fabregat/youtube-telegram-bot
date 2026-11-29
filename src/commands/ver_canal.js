@@ -21,8 +21,8 @@ export default {
       reply_markup: {
         inline_keyboard: [
           [
-            { text: '🎬 Ver videos', switch_inline_query_current_chat: `buscar canal:${channel.id}` },
-            { text: '📋 Recientes', switch_inline_query_current_chat: `buscar canal:${channel.id} recientes` }
+            { text: '🎬 Videos', callback_data: `videos:${channel.id}` },
+            { text: '📋 Recientes', callback_data: `recientes:${channel.id}` }
           ],
           [
             { text: '🔗 Compartir', switch_inline_query: channel.title },

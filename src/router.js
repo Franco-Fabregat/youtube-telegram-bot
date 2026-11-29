@@ -128,6 +128,44 @@ export function registerCommands(bot) {
     return trackedCtx.reply(format.texts.invalidCommand, { parse_mode: 'HTML' });
   });
 
+  // Callback queries para botones de canal (Videos, Recientes)
+  bot.on('callback_query:data', async (ctx) => {
+    const data = ctx.callbackQuery.data;
+    const [action, channelId] = data.split(':');
+
+    if ((action === 'videos' || action === 'recientes') && channelId) {
+      await ctx.answerCallbackQuery({ text: action === 'videos' ? 'Cargando videos...' : 'Cargando recientes...' });
+
+      try {
+        const order = action === 'recientes' ? 'date' : 'relevance';
+        const videos = await youtube.searchChannelVideos(channelId, { maxResults: action === 'recientes' ? 5 : 10, order });
+
+        if (!videos.length) {
+          return ctx.editMessageText('😕 No hay videos en este canal.', { parse_mode: 'HTML' });
+        }
+
+        const formatVideos = videos.map((v, i) => format.formatVideo(v, i)).join('\n\n');
+        const text = `🎬 ${action === 'recientes' ? 'Últimos' : 'Videos'} del canal:\n\n${formatVideos}`;
+
+        const webAppUrl = process.env.WEBAPP_URL;
+        const keyboard = {
+          inline_keyboard: videos.map((v) => [{
+            text: `▶️ ${v.title.slice(0, 50)}`,
+            web_app: { url: `${webAppUrl}/player.html?v=${v.id}` }
+          }]),
+        };
+
+        await ctx.editMessageText(text, {
+          parse_mode: 'HTML',
+          ...(webAppUrl && { reply_markup: keyboard }),
+        });
+      } catch (err) {
+        console.error('[callback_query]', err);
+        await ctx.answerCallbackQuery({ text: '⚠️ Error al cargar videos', show_alert: true });
+      }
+    }
+  });
+
   return commands;
 }
 

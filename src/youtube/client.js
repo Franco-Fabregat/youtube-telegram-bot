@@ -158,3 +158,53 @@ export async function getChannelById(channelId) {
   setCached(cacheKey, normalized, config.cacheTtlMs);
   return normalized;
 }
+
+/**
+ * Busca videos de un canal específico (para botones "Videos" y "Recientes").
+ * Costo: search.list (100) + videos.list (1).
+ */
+export async function searchChannelVideos(channelId, options = {}) {
+  const { maxResults = 10, order = 'relevance' } = options;
+  const cacheKey = `channel-videos:${channelId}:${order}:${maxResults}`;
+  const cached = getCached(cacheKey);
+  if (cached) return cached;
+
+  const search = await callApi('search', {
+    part: 'snippet',
+    channelId,
+    type: 'video',
+    maxResults,
+    order, // 'date' | 'relevance' | 'viewCount' | 'rating' | 'title'
+    safeSearch: 'moderate',
+  });
+
+  const ids = (search.items || []).map((item) => item.id.videoId).filter(Boolean);
+  if (!ids.length) {
+    setCached(cacheKey, [], config.cacheTtlMs);
+    return [];
+  }
+
+  const details = await callApi('videos', {
+    part: 'snippet,contentDetails,statistics',
+    id: ids.join(','),
+  });
+
+  const byId = new Map((details.items || []).map((v) => [v.id, v]));
+
+  const videos = ids
+    .map((id) => byId.get(id))
+    .filter(Boolean)
+    .map((v) => ({
+      id: v.id,
+      title: v.snippet.title,
+      channel: v.snippet.channelTitle,
+      publishedAt: v.snippet.publishedAt,
+      duration: v.contentDetails?.duration,
+      liveStatus: v.snippet.liveBroadcastContent,
+      views: v.statistics?.viewCount ? Number(v.statistics.viewCount) : null,
+      url: `https://www.youtube.com/watch?v=${v.id}`,
+    }));
+
+  setCached(cacheKey, videos, config.cacheTtlMs);
+  return videos;
+}
