@@ -17,25 +17,24 @@ export default {
     }
 
     const webAppUrl = process.env.WEBAPP_URL;
-    const firstVideo = videos[0];
 
-    // Primer video: con botón Web App + link preview
-    await ctx.reply(format.formatVideo(firstVideo, 0), {
-      parse_mode: "HTML",
-      link_preview_options: { url: firstVideo.url, prefer_large_media: true },
-      ...(webAppUrl && {
-        reply_markup: {
-          inline_keyboard: [[
-            { text: "▶️ Ver en Telegram", web_app: { url: `${webAppUrl}/player.html?v=${firstVideo.id}` } }
-          ]],
-        },
-      }),
-    });
+    for (let i = 0; i < videos.length; i++) {
+      const video = videos[i];
+      const isFirst = i === 0;
 
-    // Resto de videos: solo texto
-    if (videos.length > 1) {
-      const rest = videos.slice(1).map((v, i) => format.formatVideo(v, i + 1)).join("\n\n");
-      await ctx.reply(rest, { parse_mode: "HTML" });
+      const options = {
+        parse_mode: "HTML",
+        ...(isFirst && { link_preview_options: { url: video.url, prefer_large_media: true } }),
+        ...(webAppUrl && {
+          reply_markup: {
+            inline_keyboard: [[
+              { text: "▶️ Ver video", web_app: { url: `${webAppUrl}/player.html?v=${video.id}` } }
+            ]],
+          },
+        }),
+      };
+
+      await ctx.reply(format.formatVideo(video, i), options);
     }
   },
 };
