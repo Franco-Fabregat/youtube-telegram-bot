@@ -9,76 +9,33 @@
     body {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #fff;
-      text-align: center;
-      padding: 24px;
+      background: #1a73e8;
     }
-    .logo {
-      width: 100px;
-      height: 100px;
-      background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 32px;
-      box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3);
-    }
-    .logo svg { width: 56px; height: 56px; }
-    h1 { font-size: clamp(28px, 6vw, 42px); font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
-    p { color: #aaa; font-size: clamp(15px, 3vw, 18px); max-width: 400px; margin-bottom: 40px; line-height: 1.6; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 16px 32px;
-      background: #2d88ff;
-      color: #fff;
-      font-size: 17px;
+      gap: 12px;
+      padding: 18px 36px;
+      background: #fff;
+      color: #1a73e8;
+      font-size: 18px;
       font-weight: 600;
-      border-radius: 14px;
+      border-radius: 50px;
       text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-      box-shadow: 0 4px 20px rgba(45, 136, 255, 0.4);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45, 136, 255, 0.5); background: #1a73e8; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
     .btn:active { transform: translateY(0); }
-    .btn svg { width: 22px; height: 22px; }
-    .features { margin-top: 60px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .feature { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #888; font-size: 13px; max-width: 140px; }
-    .feature svg { width: 28px; height: 28px; opacity: 0.6; }
-    footer { margin-top: 48px; color: #555; font-size: 12px; }
+    .btn svg { width: 24px; height: 24px; }
   </style>
 </head>
 <body>
-  <div class="logo" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136C4.495 20.455 12 20.455 12 20.455s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-  </div>
-  <h1>YouTube Telegram Bot</h1>
-  <p>Busca videos y canales de YouTube directamente desde Telegram. Reproduce videos sin salir de la app.</p>
   <a class="btn" href="https://t.me/TU_BOT_USERNAME" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.359-.721.539-1.003.322-2.502-1.939-4.761-4.12-4.761-7.765 0-3.273 4.363-5.998 6.452-6.383.384-.071.569-.025.865.155.307.186.467.558.413.977-.225 1.842-.853 3.392-1.757 4.597-.382.508-.778 1.195-.851 1.826-.07.648.231 1.063.614 1.13.456.08 1.09-.088 1.177-.896.088-.888-.468-1.722-1.03-2.417-.811-1.005-1.873-1.997-3.637-2.362v-.08c1.984.095 3.604 1.18 4.577 2.94.326.59.181 1.292-.234 1.584zm-7.702-3.642c0-1.848.823-3.86 2.193-4.877.075-.044.162-.076.238-.116-.252-.761-.641-1.691-.763-2.562-.114-.827-.208-1.425-.134-1.772.074-.357.58-.385.977-.168 1.593.875 3.244 2.273 3.552 3.863.125.65-.068 1.22-.692 1.364-.61.138-1.178-.127-1.371-.708zm1.936-7.935c-.217.086-.338.208-.338.417v5.79c0 .215.133.335.357.407.82.257 1.485.815 1.646 1.787.086.508-.174 1.103-.607 1.17-.524.076-1.298-.332-1.658-1.275-.044-.116-.076-.26-.076-.416v-5.481c0-.354.39-.575.67-.531.123.02.245.062.357.12z"/></svg>
     Abrir en Telegram
   </a>
-  <div class="features">
-    <div class="feature">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      Buscar videos
-    </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Buscar canales
-    </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Ver en Telegram
-    </div>
-  </div>
-  <footer>Hecho con YouTube Data API v3 · No afiliado a YouTube ni Telegram</footer>
 </body>
 </html>
