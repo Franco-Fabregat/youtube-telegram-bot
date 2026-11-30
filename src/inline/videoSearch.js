@@ -3,7 +3,8 @@ import * as format from '../formatters/messages.js';
 import * as youtube from '../youtube/client.js';
 import { YouTubeError } from '../youtube/client.js';
 
-const CHANNEL_VIDEO_QUERY = /^buscar\s+canal:([A-Za-z0-9_-]{24})\s*(.*)$/i;
+// Regex más permisiva: acepta "buscar canal:UCxxxxxx" con o sin query adicional
+const CHANNEL_VIDEO_QUERY = /^buscar\s+canal:([A-Za-z0-9_-]{24})\b\s*(.*)$/i;
 
 export function registerInlineVideoSearch(bot) {
   bot.on('inline_query', async (ctx) => {
@@ -36,7 +37,7 @@ export function registerInlineVideoSearch(bot) {
           id: 'no-videos',
           title: '😕 No hay videos en este canal',
           input_message_content: { message_text: '😕 No hay videos en este canal' },
-        }], { cache_time: 60, is_personal: true });
+        }], { cache_time: 10, is_personal: true });
       }
 
       // Filtrar por query si existe
@@ -57,7 +58,9 @@ export function registerInlineVideoSearch(bot) {
         },
       }));
 
-      return ctx.answerInlineQuery(results, { cache_time: 60, is_personal: true });
+      // cache_time: 0 en dev, 10 en prod para que los filtros se sientan instantáneos
+      const isDev = process.env.NODE_ENV !== 'production';
+      return ctx.answerInlineQuery(results, { cache_time: isDev ? 0 : 10, is_personal: true });
     } catch (error) {
       console.error(`[inline videoSearch] ${query}`, error);
       const message = error instanceof YouTubeError &&
