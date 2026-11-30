@@ -30,9 +30,10 @@ export function registerInlineVideoSearch(bot) {
     }
 
     try {
+      // Por defecto: 7 videos más recientes (order: date)
       const videos = await youtube.searchChannelVideos(channelId, {
         maxResults: 50,
-        order: 'relevance',
+        order: 'date',
       });
 
       if (!videos.length) {
@@ -44,14 +45,15 @@ export function registerInlineVideoSearch(bot) {
         }], { cache_time: 10, is_personal: true });
       }
 
-      // Filtrar por query si existe
+      // Filtrar por query si existe (búsqueda en tiempo real)
       let filtered = videos;
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         filtered = videos.filter(v => v.title.toLowerCase().includes(q));
       }
 
-      const results = filtered.slice(0, 20).map((video) => ({
+      // Mostrar solo los 7 primeros
+      const results = filtered.slice(0, 7).map((video) => ({
         type: 'article',
         id: video.id,
         title: video.title,
@@ -62,9 +64,8 @@ export function registerInlineVideoSearch(bot) {
         },
       }));
 
-      // cache_time: 0 en dev, 10 en prod para que los filtros se sientan instantáneos
-      const isDev = process.env.NODE_ENV !== 'production';
-      return ctx.answerInlineQuery(results, { cache_time: isDev ? 0 : 10, is_personal: true });
+      // cache_time: 0 para respuesta instantánea al filtrar
+      return ctx.answerInlineQuery(results, { cache_time: 0, is_personal: true });
     } catch (error) {
       console.error(`[inline videoSearch] ${query}`, error);
       const message = error instanceof YouTubeError &&

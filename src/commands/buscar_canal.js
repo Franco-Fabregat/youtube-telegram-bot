@@ -26,7 +26,7 @@ export default {
       const keyboard = {
         inline_keyboard: [
           [
-            { text: '🎬 Videos', callback_data: `videos:${channel.id}` },
+            { text: '🎬 Videos', switch_inline_query: `buscar canal:${channel.id} ` },
             { text: '📋 Recientes', callback_data: `recientes:${channel.id}` }
           ],
           [

@@ -20,11 +20,14 @@ export default {
         id: args,
       });
 
-      // Si no hay callApi expuesta, buscar via searchVideos
       const video = details?.items?.[0];
       if (!video) {
         return ctx.reply('😕 Video no encontrado');
       }
+
+      const channelId = video.snippet.channelId;
+      const channelUrl = `https://www.youtube.com/channel/${channelId}`;
+      const videoUrl = `https://www.youtube.com/watch?v=${video.id}`;
 
       const videoData = {
         id: video.id,
@@ -34,21 +37,37 @@ export default {
         duration: video.contentDetails?.duration,
         liveStatus: video.snippet.liveBroadcastContent,
         views: video.statistics?.viewCount ? Number(video.statistics.viewCount) : null,
-        url: `https://www.youtube.com/watch?v=${video.id}`,
+        url: videoUrl,
       };
 
-      const webAppUrl = process.env.WEBAPP_URL;
-      const keyboard = webAppUrl ? {
-        inline_keyboard: [[
-          { text: '▶️ Ver video', web_app: { url: `${webAppUrl}/player.html?v=${videoData.id}` } }
-        ]],
-      } : null;
+      // Formatear tarjeta del video
+      const caption = format.formatVideo(videoData, 0);
 
-      await ctx.reply(format.formatVideo(videoData, 0), {
-        parse_mode: 'HTML',
-        link_preview_options: { url: videoData.url, prefer_large_media: true },
-        ...(keyboard && { reply_markup: keyboard }),
-      });
+      // Botones: Ver video (YouTube), Compartir, Ir al canal
+      const keyboard = {
+        inline_keyboard: [
+          [
+            { text: '▶️ Ver video', url: videoUrl },
+            { text: '🔗 Compartir', switch_inline_query: videoData.title }
+          ],
+          [
+            { text: 'Ir al canal', url: channelUrl }
+          ]
+        ]
+      };
+
+      if (video.snippet.thumbnails?.high?.url) {
+        await ctx.replyWithPhoto(video.snippet.thumbnails.high.url, {
+          caption,
+          parse_mode: 'HTML',
+          reply_markup: keyboard,
+        });
+      } else {
+        await ctx.reply(caption, {
+          parse_mode: 'HTML',
+          reply_markup: keyboard,
+        });
+      }
     } catch (err) {
       console.error('[ver_video]', err);
       await ctx.reply(format.texts.genericError);
