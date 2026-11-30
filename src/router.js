@@ -128,18 +128,22 @@ export function registerCommands(bot) {
     return trackedCtx.reply(format.texts.invalidCommand, { parse_mode: 'HTML' });
   });
 
-  // Callback queries para botones de canal (Recientes)
+  // Callback queries para botones de canal (Videos, Recientes)
   bot.on('callback_query:data', async (ctx) => {
     const data = ctx.callbackQuery.data;
     console.log('[callback_query] data:', data);
     const [action, channelId] = data.split(':');
 
-    if (action === 'recientes' && channelId) {
-      await ctx.answerCallbackQuery({ text: 'Cargando recientes...' });
+    if ((action === 'videos' || action === 'recientes') && channelId) {
+      await ctx.answerCallbackQuery({ text: action === 'videos' ? 'Cargando videos...' : 'Cargando recientes...' });
 
       try {
-        console.log('[callback_query] searching channel:', channelId);
-        const videos = await youtube.searchChannelVideos(channelId, { maxResults: 5, order: 'date' });
+        console.log('[callback_query] searching channel:', channelId, 'action:', action);
+        const isVideos = action === 'videos';
+        const videos = await youtube.searchChannelVideos(channelId, {
+          maxResults: isVideos ? 20 : 5,
+          order: isVideos ? 'relevance' : 'date',
+        });
         console.log('[callback_query] found videos:', videos.length);
 
         if (!videos.length) {
@@ -152,7 +156,7 @@ export function registerCommands(bot) {
         }
 
         const formatVideos = videos.map((v, i) => format.formatVideo(v, i)).join('\n\n');
-        const text = `📋 Últimos 5 videos del canal:\n\n${formatVideos}`;
+        const text = `${isVideos ? '🎬 Videos' : '📋 Últimos 5'} del canal:\n\n${formatVideos}`;
 
         const webAppUrl = process.env.WEBAPP_URL;
         const keyboard = {
