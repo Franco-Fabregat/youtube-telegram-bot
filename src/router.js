@@ -155,7 +155,12 @@ export function registerCommands(bot) {
           }]),
         };
 
-        await ctx.editMessageText(text, {
+        const chatId = ctx.callbackQuery.message.chat.id;
+        const messageId = ctx.callbackQuery.message.message_id;
+        const hasPhoto = ctx.callbackQuery.message.photo?.length > 0;
+        const editMethod = hasPhoto ? 'editMessageCaption' : 'editMessageText';
+
+        await ctx.api[editMethod](chatId, messageId, text, {
           parse_mode: 'HTML',
           ...(webAppUrl && { reply_markup: keyboard }),
         });
