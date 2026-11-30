@@ -11,23 +11,54 @@ export default {
 
     await ctx.replyWithChatAction("typing");
 
-    // Detectar si la búsqueda es dentro de un canal: "canal:UCxxxxxx query"
-    const canalMatch = args.match(/^canal:([A-Za-z0-9_-]{24})\s*(.*)$/);
+    // 1. Detectar URL de YouTube (youtu.be/ID o youtube.com/watch?v=ID)
+    const urlMatch = args.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([A-Za-z0-9_-]{11})/);
     let videos;
 
-    if (canalMatch) {
-      const [, channelId, query] = canalMatch;
-      videos = await youtube.searchChannelVideos(channelId, {
-        maxResults: 20,
-        order: 'relevance',
-      });
-      // Si hay query adicional, filtrar localmente (simple)
-      if (query) {
-        const q = query.toLowerCase();
-        videos = videos.filter(v => v.title.toLowerCase().includes(q));
+    if (urlMatch) {
+      // Es una URL directa → buscar ese video específico
+      const videoId = urlMatch[1];
+      try {
+        const details = await youtube.callApi('videos', {
+          part: 'snippet,contentDetails,statistics',
+          id: videoId,
+        });
+        const video = details?.items?.[0];
+        if (video) {
+          videos = [{
+            id: video.id,
+            title: video.snippet.title,
+            channel: video.snippet.channelTitle,
+            publishedAt: video.snippet.publishedAt,
+            duration: video.contentDetails?.duration,
+            liveStatus: video.snippet.liveBroadcastContent,
+            views: video.statistics?.viewCount ? Number(video.statistics.viewCount) : null,
+            url: `https://www.youtube.com/watch?v=${video.id}`,
+          }];
+        } else {
+          videos = [];
+        }
+      } catch {
+        videos = [];
       }
     } else {
-      videos = await youtube.searchVideos(args);
+      // 2. Detectar búsqueda dentro de canal: "canal:UCxxxxxx query"
+      const canalMatch = args.match(/^canal:([A-Za-z0-9_-]{24})\s*(.*)$/);
+
+      if (canalMatch) {
+        const [, channelId, query] = canalMatch;
+        videos = await youtube.searchChannelVideos(channelId, {
+          maxResults: 20,
+          order: 'relevance',
+        });
+        if (query) {
+          const q = query.toLowerCase();
+          videos = videos.filter(v => v.title.toLowerCase().includes(q));
+        }
+      } else {
+        // 3. Búsqueda normal por texto
+        videos = await youtube.searchVideos(args);
+      }
     }
 
     if (!videos.length) {
