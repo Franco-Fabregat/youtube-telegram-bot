@@ -12,7 +12,7 @@ export class YouTubeError extends Error {
   }
 }
 
-async function callApi(endpoint, params) {
+export async function callApi(endpoint, params) {
   const url = new URL(`${API_BASE}/${endpoint}`);
   url.search = new URLSearchParams({ ...params, key: config.youtubeApiKey });
 

@@ -10,6 +10,7 @@ import buscarCanal from './buscar_canal.js';
 import ayuda from './ayuda.js';
 import reset from './reset.js';
 import verCanal from './ver_canal.js';
+import verVideo from './ver_video.js';
 
 export const commands = [
   start,
@@ -18,6 +19,7 @@ export const commands = [
   ayuda,
   reset,
   verCanal,
+  verVideo,
 ];
 
 export const defaultCommand = null;
