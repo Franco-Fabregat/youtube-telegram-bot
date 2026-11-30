@@ -141,8 +141,8 @@ export function registerCommands(bot) {
         console.log('[callback_query] searching channel:', channelId, 'action:', action);
         const isVideos = action === 'videos';
         const videos = await youtube.searchChannelVideos(channelId, {
-          maxResults: isVideos ? 20 : 5,
-          order: isVideos ? 'relevance' : 'date',
+          maxResults: isVideos ? 7 : 5,
+          order: 'date',
         });
         console.log('[callback_query] found videos:', videos.length);
 
