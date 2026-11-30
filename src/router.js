@@ -158,12 +158,16 @@ export function registerCommands(bot) {
         const chatId = ctx.callbackQuery.message.chat.id;
         const messageId = ctx.callbackQuery.message.message_id;
         const hasPhoto = ctx.callbackQuery.message.photo?.length > 0;
-        const editMethod = hasPhoto ? 'editMessageCaption' : 'editMessageText';
-
-        await ctx.api[editMethod](chatId, messageId, text, {
+        const options = {
           parse_mode: 'HTML',
           ...(webAppUrl && { reply_markup: keyboard }),
-        });
+        };
+
+        if (hasPhoto) {
+          await ctx.api.editMessageCaption(chatId, messageId, text, options);
+        } else {
+          await ctx.api.editMessageText(chatId, messageId, text, options);
+        }
       } catch (err) {
         console.error('[callback_query]', err);
         await ctx.answerCallbackQuery({ text: '⚠️ Error al cargar videos', show_alert: true });
