@@ -131,13 +131,16 @@ export function registerCommands(bot) {
   // Callback queries para botones de canal (Recientes)
   bot.on('callback_query:data', async (ctx) => {
     const data = ctx.callbackQuery.data;
+    console.log('[callback_query] data:', data);
     const [action, channelId] = data.split(':');
 
     if (action === 'recientes' && channelId) {
       await ctx.answerCallbackQuery({ text: 'Cargando recientes...' });
 
       try {
+        console.log('[callback_query] searching channel:', channelId);
         const videos = await youtube.searchChannelVideos(channelId, { maxResults: 5, order: 'date' });
+        console.log('[callback_query] found videos:', videos.length);
 
         if (!videos.length) {
           return ctx.editMessageText('😕 No hay videos en este canal.', { parse_mode: 'HTML' });
