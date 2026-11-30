@@ -10,7 +10,25 @@ export default {
     if (!args) return ctx.reply(texts.emptyQuery, { parse_mode: "HTML", reply_markup: format.inlineSearchKeyboard });
 
     await ctx.replyWithChatAction("typing");
-    const videos = await youtube.searchVideos(args);
+
+    // Detectar si la búsqueda es dentro de un canal: "canal:UCxxxxxx query"
+    const canalMatch = args.match(/^canal:([A-Za-z0-9_-]{24})\s*(.*)$/);
+    let videos;
+
+    if (canalMatch) {
+      const [, channelId, query] = canalMatch;
+      videos = await youtube.searchChannelVideos(channelId, {
+        maxResults: 20,
+        order: 'relevance',
+      });
+      // Si hay query adicional, filtrar localmente (simple)
+      if (query) {
+        const q = query.toLowerCase();
+        videos = videos.filter(v => v.title.toLowerCase().includes(q));
+      }
+    } else {
+      videos = await youtube.searchVideos(args);
+    }
 
     if (!videos.length) {
       return ctx.reply(texts.noResults(args), { parse_mode: "HTML", reply_markup: format.inlineSearchKeyboard });
