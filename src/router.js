@@ -143,7 +143,12 @@ export function registerCommands(bot) {
         console.log('[callback_query] found videos:', videos.length);
 
         if (!videos.length) {
-          return ctx.editMessageText('😕 No hay videos en este canal.', { parse_mode: 'HTML' });
+          try {
+            await ctx.editMessageText('😕 No hay videos en este canal.', { parse_mode: 'HTML' });
+          } catch {
+            await ctx.reply('😕 No hay videos en este canal.', { parse_mode: 'HTML' });
+          }
+          return;
         }
 
         const formatVideos = videos.map((v, i) => format.formatVideo(v, i)).join('\n\n');
@@ -157,18 +162,30 @@ export function registerCommands(bot) {
           }]),
         };
 
-        const chatId = ctx.callbackQuery.message.chat.id;
-        const messageId = ctx.callbackQuery.message.message_id;
-        const hasPhoto = ctx.callbackQuery.message.photo?.length > 0;
         const options = {
           parse_mode: 'HTML',
           ...(webAppUrl && { reply_markup: keyboard }),
         };
 
-        if (hasPhoto) {
-          await ctx.api.editMessageCaption(chatId, messageId, text, options);
+        let edited = false;
+        if (ctx.callbackQuery.message.photo?.length > 0) {
+          try {
+            await ctx.editMessageCaption(text, options);
+            edited = true;
+          } catch (e) {
+            console.log('[callback_query] editMessageCaption failed:', e.message);
+          }
         } else {
-          await ctx.api.editMessageText(chatId, messageId, text, options);
+          try {
+            await ctx.editMessageText(text, options);
+            edited = true;
+          } catch (e) {
+            console.log('[callback_query] editMessageText failed:', e.message);
+          }
+        }
+
+        if (!edited) {
+          await ctx.reply(text, options);
         }
       } catch (err) {
         console.error('[callback_query]', err);
