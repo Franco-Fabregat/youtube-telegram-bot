@@ -9,9 +9,13 @@ const CHANNEL_VIDEO_QUERY = /^buscar\s+canal:([A-Za-z0-9_-]{24})\b\s*(.*)$/i;
 export function registerInlineVideoSearch(bot) {
   bot.on('inline_query', async (ctx) => {
     const query = ctx.inlineQuery.query.trim();
+    console.log('[inline videoSearch] query:', query);
     const match = query.match(CHANNEL_VIDEO_QUERY);
 
-    if (!match) return;
+    if (!match) {
+      console.log('[inline videoSearch] no match');
+      return;
+    }
 
     const [, channelId, searchQuery] = match;
 
