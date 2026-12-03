@@ -1,13 +1,13 @@
-// Ejemplo completo de un comando que usa la API de YouTube.
-// Podés cambiarle el nombre, borrarlo o usarlo de modelo para los tuyos.
+// Comando: /buscar_video - Buscar videos en YouTube
+// Soporta: texto libre, URL de YouTube, "canal:UCxxxxxx query"
 
 export default {
-  name: "buscar",
-  description: "Buscar videos en YouTube",
+  name: "buscar_video",
+  description: "Buscar videos en YouTube (texto, URL o canal:UCxxx query)",
   usesQuota: true,
 
   async run(ctx, args, { youtube, format, texts }) {
-    if (!args) return ctx.reply(texts.emptyQuery, { parse_mode: "HTML", reply_markup: format.inlineSearchKeyboard });
+    if (!args) return ctx.reply(texts.emptyVideoQuery, { parse_mode: "HTML", reply_markup: format.inlineVideoSearchKeyboard });
 
     await ctx.replyWithChatAction("typing");
 
@@ -56,13 +56,13 @@ export default {
           videos = videos.filter(v => v.title.toLowerCase().includes(q));
         }
       } else {
-        // 3. Búsqueda normal por texto
+        // 3. Búsqueda normal por texto (solo videos)
         videos = await youtube.searchVideos(args);
       }
     }
 
     if (!videos.length) {
-      return ctx.reply(texts.noResults(args), { parse_mode: "HTML", reply_markup: format.inlineSearchKeyboard });
+      return ctx.reply(texts.noVideoResults(args), { parse_mode: "HTML", reply_markup: format.inlineVideoSearchKeyboard });
     }
 
     const webAppUrl = process.env.WEBAPP_URL;

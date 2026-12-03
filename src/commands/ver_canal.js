@@ -25,7 +25,7 @@ export default {
             { text: '📋 Recientes', callback_data: `recientes:${channel.id}` }
           ],
           [
-            { text: '🔗 Compartir', switch_inline_query: channel.title },
+            { text: '🔗 Compartir', switch_inline_query: `/buscar_canal: ${channel.title}` },
             { text: 'Ir al canal', url: channel.url }
           ]
         ]

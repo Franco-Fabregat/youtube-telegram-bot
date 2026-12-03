@@ -3,12 +3,14 @@ import { config } from './config.js';
 import { registerCommands, menuCommands } from './router.js';
 import { registerInlineChannelSearch } from './inline/channelSearch.js';
 import { registerInlineVideoSearch } from './inline/videoSearch.js';
+import { registerInlineVideoSearchGeneral } from './inline/videoSearchGeneral.js';
 
 const bot = new Bot(config.telegramToken);
 
 const commands = registerCommands(bot);
 registerInlineChannelSearch(bot);
 registerInlineVideoSearch(bot);
+registerInlineVideoSearchGeneral(bot);
 
 // Errores no capturados dentro de los handlers
 bot.catch((err) => {

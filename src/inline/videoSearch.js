@@ -3,19 +3,15 @@ import * as format from '../formatters/messages.js';
 import * as youtube from '../youtube/client.js';
 import { YouTubeError } from '../youtube/client.js';
 
-// Regex más permisiva: acepta "buscar canal:UCxxxxxx" con o sin query adicional
-const CHANNEL_VIDEO_QUERY = /^buscar\s+canal:([A-Za-z0-9_-]{24})\b\s*(.*)$/i;
+// Regex: /buscar - canal = UCxxxxxx: query
+const CHANNEL_VIDEO_QUERY = /^\/buscar\s*-\s*canal\s*=\s*([A-Za-z0-9_-]{24})\s*:\s*(.*)$/i;
 
 export function registerInlineVideoSearch(bot) {
   bot.on('inline_query', async (ctx) => {
     const query = ctx.inlineQuery.query.trim();
-    console.log('[inline videoSearch] query:', query);
+    
     const match = query.match(CHANNEL_VIDEO_QUERY);
-
-    if (!match) {
-      console.log('[inline videoSearch] no match');
-      return;
-    }
+    if (!match) return;
 
     const [, channelId, searchQuery] = match;
 

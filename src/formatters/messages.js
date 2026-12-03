@@ -111,11 +111,22 @@ export const inlineSearchKeyboard = {
     [
       {
         text: "🔎 Buscar canal",
-        switch_inline_query_current_chat: "buscar_canal ",
+        switch_inline_query_current_chat: "/buscar_canal: ",
       },
       {
         text: " 📹Buscar Video",
-        switch_inline_query_current_chat: "buscar",
+        switch_inline_query_current_chat: "/buscar: ",
+      },
+    ],
+  ],
+};
+
+export const inlineVideoSearchKeyboard = {
+  inline_keyboard: [
+    [
+      {
+        text: " 📹Buscar Video",
+        switch_inline_query_current_chat: "/buscar: ",
       },
     ],
   ],
@@ -126,7 +137,7 @@ export const inlineChannelSearchKeyboard = {
     [
       {
         text: "🔎 Buscar canal",
-        switch_inline_query_current_chat: "buscar_canal ",
+        switch_inline_query_current_chat: "/buscar_canal: ",
       },
     ],
   ],
@@ -136,15 +147,18 @@ export const texts = {
   start:
     "👋 ¡Hola! Soy tu buscador de YouTube.\n\n" +
     "Buscá videos o canales con estos comandos:\n" +
-    "<code>/buscar</code>\n" +
+    "<code>/buscar_video</code>\n" +
     "<code>/buscar_canal</code>\n\n" +
     "Usá <code>/ayuda</code> para ver todos los comandos.\n" +
     "Agregaremos más funciones pronto!\n",
 
   emptyQuery:
-    "✏️ Decime qué buscar. Ejemplo: \n<code>/buscar tutorial node.js</code>",
+    "✏️ Decime qué buscar. Ejemplo: \n<code>/buscar_video tutorial node.js</code>",
+  emptyVideoQuery:
+    "✏️ Decime qué video buscar. Ejemplo: \n<code>/buscar_video tutorial node.js</code>\n<code>/buscar_video canal:UCxxx query</code>\n<code>/buscar_video https://youtu.be/VIDEO_ID</code>",
   tooLong: (max) => `✂️ La búsqueda es muy larga (máximo ${max} caracteres).`,
   noResults: (q) => `😕 No encontré videos para <b>${escapeHtml(q)}</b>.`,
+  noVideoResults: (q) => `😕 No encontré videos para <b>${escapeHtml(q)}</b>.`,
   emptyChannelQuery:
     "✏️ Decime qué canal buscar. Ejemplo: \n<code>/buscar_canal Somos los Pichy Boys</code>",
   noChannelResults: (q) =>
@@ -153,7 +167,7 @@ export const texts = {
     "❌ No pude identificar el canal seleccionado. Volvé a buscarlo.",
   channelNotFound: "😕 No encontré el canal seleccionado en YouTube.",
   invalidCommand:
-    "❌ Mensaje inválido. Iniciá con <code>/buscar</code> para videos o " +
+    "❌ Mensaje inválido. Iniciá con <code>/buscar_video</code> para videos o " +
     "<code>/buscar_canal</code> para canales.",
   unknownCommand: "🤔 No conozco ese comando. Escribí / para ver la lista.",
   cooldown: "⏳ Esperá un momento antes de hacer otra búsqueda.",

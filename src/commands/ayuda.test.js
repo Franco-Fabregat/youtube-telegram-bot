@@ -9,7 +9,7 @@ test('/ayuda lists registered command names and escaped descriptions', async () 
   };
   const tools = {
     commands: [
-      { name: 'buscar', description: 'Buscar videos' },
+      { name: 'buscar_video', description: 'Buscar videos' },
       { name: 'nuevo', description: 'Ver <novedades>' },
       { name: 'interno', description: 'No mostrar', showInHelp: false },
     ],
@@ -23,7 +23,7 @@ test('/ayuda lists registered command names and escaped descriptions', async () 
 
   await ayuda.run(ctx, '', tools);
 
-  assert.match(replies[0][0], /<code>\/buscar<\/code> — Buscar videos/);
+  assert.match(replies[0][0], /<code>\/buscar_video<\/code> — Buscar videos/);
   assert.match(replies[0][0], /<code>\/nuevo<\/code> — Ver &lt;novedades&gt;/);
   assert.doesNotMatch(replies[0][0], /interno/);
   assert.equal(replies[0][1].parse_mode, 'HTML');

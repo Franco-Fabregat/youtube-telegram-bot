@@ -23,9 +23,9 @@ test('menu exposes explicit search commands and rejects text without a command',
 
   assert.deepEqual(
     menuCommands().map(({ command }) => command),
-    ['buscar', 'buscar_canal', 'ayuda', 'reset'],
+    ['buscar_video', 'buscar_canal', 'ayuda', 'reset'],
   );
-  assert.ok(commandHandlers.has('buscar'));
+  assert.ok(commandHandlers.has('buscar_video'));
   assert.ok(commandHandlers.has('buscar_canal'));
   assert.ok(commandHandlers.has('ayuda'));
 

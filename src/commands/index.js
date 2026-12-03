@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import start from './start.js';
-import buscar from './buscar.js';
+import buscarVideo from './buscar_video.js';
 import buscarCanal from './buscar_canal.js';
 import ayuda from './ayuda.js';
 import reset from './reset.js';
@@ -14,7 +14,7 @@ import verVideo from './ver_video.js';
 
 export const commands = [
   start,
-  buscar,
+  buscarVideo,
   buscarCanal,
   ayuda,
   reset,
